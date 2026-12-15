@@ -6,6 +6,9 @@ services:
         APP_UID: ${APP_UID:-1000}
         APP_GID: ${APP_GID:-1000}
     image: logops-web:1.0
+    restart: unless-stopped
+    sysctls:
+      - net.ipv4.ip_unprivileged_port_start=0
     ports:
       - "${WEB_PORT:-8080}:80"
     volumes:

@@ -77,7 +77,7 @@ logops/
 ## 容器与编排要点
 
 - 基础镜像 `nginx:alpine`，新建非 root 用户 `app`（默认 UID/GID 1000，可用 `APP_UID`/`APP_GID` 构建参数调整），`setcap` 允许绑定 80，`USER app` 运行。
-- `compose.yml`：端口 `${WEB_PORT:-8080}:80`；挂载 `data/logs → /var/log/nginx`（可写，nginx 访问日志会追加到 `data/logs/access.log`）与 `out → /usr/share/nginx/html/report:ro`；healthcheck 每 10s、重试 3 次；日志 `max-size 10m` / `max-file 3`。
+- `compose.yml`：`restart: unless-stopped` 保证重启后自动恢复；`sysctls` 允许非 root 绑定低端口（与 `setcap` 双重保障）；端口 `${WEB_PORT:-8080}:80`；挂载 `data/logs → /var/log/nginx`（可写，nginx 访问日志会追加到 `data/logs/access.log`）与 `out → /usr/share/nginx/html/report:ro`；healthcheck 每 10s、重试 3 次；日志 `max-size 10m` / `max-file 3`。
 - 持久化：`docker inspect` 查看 Mounts，确认两个卷生效。
 
 ## 定时巡检（cron）
