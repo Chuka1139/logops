@@ -1,0 +1,6 @@
+.env
+out/
+alert.log
+logs/cron.log
+*.log
+!data/logs/access.log
