@@ -3,6 +3,24 @@
 从原始 nginx combined 访问日志出发，一条命令完成初始化、分析、容器部署与巡检；
 新增访问日志写入 `data/logs/access.log`，每日报告输出到 `out/` 并通过 Web 服务访问。
 
+## 环境准备（Ubuntu 22.04）
+
+任务书要求 Docker 24 + Compose v2，建议用 Docker 官方源安装（Ubuntu 自带的 `docker.io` 通常不带 Compose v2 插件）：
+
+```bash
+sudo apt update
+sudo apt install -y ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"    # 重新登录后生效
+docker version && docker compose version
+```
+
 ## 三条命令
 
 ```bash
